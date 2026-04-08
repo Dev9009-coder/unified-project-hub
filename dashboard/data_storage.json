@@ -1,0 +1,148 @@
+{
+  "tables": {
+    "sample_employees": [
+      {
+        "name": "John Doe",
+        "email": "john.doe@example.com",
+        "age": "30",
+        "department": "Engineering",
+        "salary": "75000",
+        "active": "true",
+        "join_date": "2022-01-15",
+        "_id": 1,
+        "_created_at": "2026-02-16T12:02:52.393359"
+      },
+      {
+        "name": "Jane Smith",
+        "email": "jane.smith@example.com",
+        "age": "28",
+        "department": "Marketing",
+        "salary": "65000",
+        "active": "true",
+        "join_date": "2022-03-20",
+        "_id": 2,
+        "_created_at": "2026-02-16T12:02:52.634487"
+      },
+      {
+        "name": "Mike Johnson",
+        "email": "mike.johnson@example.com",
+        "age": "35",
+        "department": "Sales",
+        "salary": "70000",
+        "active": "true",
+        "join_date": "2021-11-05",
+        "_id": 3,
+        "_created_at": "2026-02-16T12:02:52.743381"
+      },
+      {
+        "name": "Sarah Wilson",
+        "email": "sarah.wilson@example.com",
+        "age": "32",
+        "department": "HR",
+        "salary": "60000",
+        "active": "false",
+        "join_date": "2023-02-10",
+        "_id": 4,
+        "_created_at": "2026-02-16T12:02:52.992348"
+      },
+      {
+        "name": "David Brown",
+        "email": "david.brown@example.com",
+        "age": "29",
+        "department": "Engineering",
+        "salary": "78000",
+        "active": "true",
+        "join_date": "2022-08-12",
+        "_id": 5,
+        "_created_at": "2026-02-16T12:02:53.078543"
+      },
+      {
+        "name": "Lisa Davis",
+        "email": "lisa.davis@example.com",
+        "age": "31",
+        "department": "Marketing",
+        "salary": "67000",
+        "active": "true",
+        "join_date": "2022-12-01",
+        "_id": 6,
+        "_created_at": "2026-02-16T12:02:53.328505"
+      },
+      {
+        "name": "Tom Anderson",
+        "email": "tom.anderson@example.com",
+        "age": "33",
+        "department": "Sales",
+        "salary": "72000",
+        "active": "true",
+        "join_date": "2021-09-18",
+        "_id": 7,
+        "_created_at": "2026-02-16T12:02:53.437361"
+      },
+      {
+        "name": "Emma Garcia",
+        "email": "emma.garcia@example.com",
+        "age": "27",
+        "department": "Engineering",
+        "salary": "76000",
+        "active": "true",
+        "join_date": "2023-01-05",
+        "_id": 8,
+        "_created_at": "2026-02-16T12:02:53.683524"
+      },
+      {
+        "name": "Chris Martinez",
+        "email": "chris.martinez@example.com",
+        "age": "34",
+        "department": "HR",
+        "salary": "62000",
+        "active": "true",
+        "join_date": "2022-05-30",
+        "_id": 9,
+        "_created_at": "2026-02-16T12:02:53.794195"
+      },
+      {
+        "name": "Anna Rodriguez",
+        "email": "anna.rodriguez@example.com",
+        "age": "26",
+        "department": "Marketing",
+        "salary": "63000",
+        "active": "true",
+        "join_date": "2023-03-15",
+        "_id": 10,
+        "_created_at": "2026-02-16T12:02:54.031030"
+      }
+    ]
+  },
+  "schemas": {
+    "sample_employees": {
+      "name": {
+        "type": "text",
+        "required": false
+      },
+      "email": {
+        "type": "text",
+        "required": false
+      },
+      "age": {
+        "type": "text",
+        "required": false
+      },
+      "department": {
+        "type": "text",
+        "required": false
+      },
+      "salary": {
+        "type": "text",
+        "required": false
+      },
+      "active": {
+        "type": "text",
+        "required": false
+      },
+      "join_date": {
+        "type": "text",
+        "required": false
+      }
+    }
+  }
+}

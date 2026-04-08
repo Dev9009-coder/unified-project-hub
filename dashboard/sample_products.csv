@@ -1,0 +1,11 @@
+product_name,category,price,stock_quantity,supplier,description,active
+MacBook Pro,Electronics,1299.99,25,Apple Inc,High-performance laptop with M2 chip,true
+iPhone 14,Electronics,899.99,150,Apple Inc,Latest smartphone with advanced camera,true
+Dell XPS 13,Electronics,999.99,40,Dell Technologies,Ultrabook with premium build quality,true
+Logitech MX Master 3,Accessories,79.99,200,Logitech,Wireless mouse with precision scrolling,true
+Samsung Monitor 27,Electronics,299.99,60,Samsung,4K UHD monitor for professionals,true
+Mechanical Keyboard,Accessories,149.99,85,Corsair,RGB mechanical gaming keyboard,false
+Office Chair,Furniture,249.99,30,Herman Miller,Ergonomic office chair,true
+Standing Desk,Furniture,399.99,15,UPLIFT Desk,Height-adjustable standing desk,true
+Webcam HD,Electronics,59.99,120,Logitech,1080p HD webcam for video calls,true
+Coffee Maker,Appliances,89.99,45,Keurig,Single-serve coffee maker,true

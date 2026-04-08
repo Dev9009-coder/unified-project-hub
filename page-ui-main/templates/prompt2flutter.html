@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt2Flutter - Generate Flutter Apps with AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='prompt2flutter.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-section">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                <div>
+                    <h1>Prompt2Flutter</h1>
+                    <p class="tagline">Generate complete Flutter apps with AI</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <span class="badge">Powered by Dev AI</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-grid">
+            <!-- Input Panel -->
+            <div class="panel input-panel">
+                <div class="panel-header">
+                    <h2>
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"></path>
+                            <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                        </svg>
+                        Describe Your App
+                    </h2>
+                </div>
+
+                <div class="input-section">
+                    <label for="category">App Category</label>
+                    <input type="text" id="category" class="category-input"
+                        placeholder="e.g. Salary Tracker, Expense Manager, etc.">
+
+                    <label for="prompt">App Requirements</label>
+                    <textarea id="prompt" placeholder="Describe your Flutter app in detail...
+
+Example:
+Create a salary tracker app with:
+- Add/edit salary entries with date, amount, description
+- Monthly salary filter and statistics
+- Total salary summary
+- SQLite database for offline storage
+- Beautiful Material 3 UI with charts" rows="10"></textarea>
+
+                    <div class="quick-prompts">
+                        <p>Quick Prompts:</p>
+                        <div class="prompt-chips">
+                            <button class="chip"
+                                data-prompt="Create a simple todo app with add, complete, and delete tasks. Use colorful Material 3 UI.">Simple
+                                Todo</button>
+                            <button class="chip"
+                                data-prompt="Build an expense tracker with categories, date filtering, and monthly summary charts.">Expense
+                                Tracker</button>
+                            <button class="chip"
+                                data-prompt="Create a contact manager with add, edit, delete, search, and call/email options.">Contact
+                                Manager</button>
+                        </div>
+                    </div>
+
+                    <button id="generateBtn" class="btn btn-primary btn-large">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                        </svg>
+                        Generate Code
+                    </button>
+
+                    <div id="buildActions" style="display: none; margin-top: 1rem;">
+                        <div class="button-grid">
+                            <button id="buildApkBtn" class="btn btn-primary">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"></path>
+                                    <polyline points="17 8 12 3 7 8"></polyline>
+                                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                                </svg>
+                                Build APK
+                            </button>
+
+                            <button id="buildWebBtn" class="btn btn-secondary">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                                    <path
+                                        d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z">
+                                    </path>
+                                </svg>
+                                Build Web
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Build Logs Panel -->
+            <div class="panel logs-panel">
+                <div class="panel-header">
+                    <h2>
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <polyline points="4 17 10 11 4 5"></polyline>
+                            <line x1="12" y1="19" x2="20" y2="19"></line>
+                        </svg>
+                        Build Logs
+                    </h2>
+                    <button id="clearLogs" class="btn-icon" title="Clear logs">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div id="buildLogs" class="build-logs">
+                    <div class="log-placeholder">
+                        <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                        <p>Build logs will appear here</p>
+                    </div>
+                </div>
+
+                <div id="buildStatus" class="build-status"></div>
+            </div>
+
+            <!-- Actions Panel -->
+            <div class="panel actions-panel" id="actionsPanel" style="display: none;">
+                <div class="panel-header">
+                    <h2>
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Download & Preview
+                    </h2>
+                </div>
+
+                <div class="actions-grid">
+                    <button id="previewBtn" class="btn btn-secondary" disabled>
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        Preview UI
+                    </button>
+
+                    <button id="downloadZipBtn" class="btn btn-secondary" disabled>
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Download Source ZIP
+                    </button>
+
+                    <button id="downloadApkBtn" class="btn btn-primary" disabled>
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 00-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 010 7.75"></path>
+                        </svg>
+                        Download APK
+                    </button>
+                </div>
+
+                <div id="projectInfo" class="project-info"></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Built with ❤️ using <strong>Flutter SDK</strong> • <strong>Dev AI</strong> • <strong>Python
+                    Flask</strong></p>
+            <p class="version">v1.0.0</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='prompt2flutter.js') }}"></script>
+</body>
+
+</html>

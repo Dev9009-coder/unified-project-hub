@@ -1,0 +1,11 @@
+name,email,age,department,salary,active,join_date
+John Doe,john.doe@example.com,30,Engineering,75000,true,2022-01-15
+Jane Smith,jane.smith@example.com,28,Marketing,65000,true,2022-03-20
+Mike Johnson,mike.johnson@example.com,35,Sales,70000,true,2021-11-05
+Sarah Wilson,sarah.wilson@example.com,32,HR,60000,false,2023-02-10
+David Brown,david.brown@example.com,29,Engineering,78000,true,2022-08-12
+Lisa Davis,lisa.davis@example.com,31,Marketing,67000,true,2022-12-01
+Tom Anderson,tom.anderson@example.com,33,Sales,72000,true,2021-09-18
+Emma Garcia,emma.garcia@example.com,27,Engineering,76000,true,2023-01-05
+Chris Martinez,chris.martinez@example.com,34,HR,62000,true,2022-05-30
+Anna Rodriguez,anna.rodriguez@example.com,26,Marketing,63000,true,2023-03-15

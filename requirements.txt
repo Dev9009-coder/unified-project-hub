@@ -1,0 +1,17 @@
+flask
+flask-cors
+werkzeug
+python-dotenv
+google-genai
+pandas
+groq
+ollama
+opencv-python-headless
+mediapipe
+numpy
+reportlab
+gunicorn
+# Add any others found in sub-projects
+gTTS
+playsound
+sounddevice

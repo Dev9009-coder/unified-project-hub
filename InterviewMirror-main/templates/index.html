@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InterviewMirror — AI Trainer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #09090f;
+            --bg2: #111120;
+            --border: rgba(130, 110, 255, 0.15);
+            --primary: #a78bfa;
+            --accent: #06d6e0;
+            --text: #e8e8f0;
+            --text2: #8888aa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 1rem 2rem;
+            background: var(--bg2);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .main-container {
+            flex: 1;
+            display: flex;
+            gap: 2rem;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .video-section {
+            flex: 2;
+            background: #000;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            position: relative;
+            aspect-ratio: 16/9;
+        }
+
+        .video-feed {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .control-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--text2);
+            text-transform: uppercase;
+            margin-top: 0.25rem;
+        }
+
+        #setup-view {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .setup-card {
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        .select-input {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: white;
+            margin: 1.5rem 0;
+            font-family: inherit;
+        }
+
+        .question-box {
+            font-size: 1.2rem;
+            font-weight: 600;
+            line-height: 1.5;
+            min-height: 80px;
+        }
+
+        .timer {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="setup-view">
+        <div class="setup-card card">
+            <h1 style="margin-bottom: 0.5rem;">🎤 InterviewMirror</h1>
+            <p style="color: var(--text2);">Prepare for your dream job with AI feedback.</p>
+
+            <select id="domain-select" class="select-input">
+                {% for domain in domains %}
+                <option value="{{ domain }}">{{ domain }}</option>
+                {% endfor %}
+            </select>
+
+            <button class="btn btn-primary" onclick="startInterview()">Start Simulation</button>
+        </div>
+    </div>
+
+    <header>
+        <div style="font-weight: 800; font-size: 1.2rem; color: var(--primary);">INTERVIEWMIRROR</div>
+        <div id="domain-badge"
+            style="background: rgba(255,255,255,0.05); padding: 0.4rem 1rem; border-radius: 99px; font-size: 0.8rem;">
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="video-section">
+            <img src="{{ url_for('video_feed') }}" class="video-feed" alt="Video Feed">
+        </div>
+
+        <div class="control-panel">
+            <div class="card question-box" id="question-text">
+                Waiting to start...
+            </div>
+
+            <div class="card">
+                <div class="timer" id="timer-text">00:45</div>
+                <div style="text-align: center; font-size: 0.7rem; color: var(--text2); margin-top: 0.5rem;">TIME
+                    REMAINING</div>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom: 1rem; font-size: 0.9rem;">LIVE PERFORMANCE</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="eye-val">0%</div>
+                        <div class="stat-label">Eye Contact</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="head-val">0%</div>
+                        <div class="stat-label">Stability</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="conf-val">0%</div>
+                        <div class="stat-label">Confidence</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="status-val">WAIT</div>
+                        <div class="stat-label">Status</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" style="background: #f04040;" onclick="stopInterview()">End Session</button>
+        </div>
+    </div>
+
+    <script>
+        let questions = [];
+        let qIndex = 0;
+        let timer = 45;
+        let interval;
+
+        async function startInterview() {
+            const domain = document.getElementById('domain-select').value;
+            const res = await fetch('start_interview', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ domain })
+            });
+            const data = await res.json();
+
+            questions = data.questions;
+            qIndex = 0;
+            document.getElementById('setup-view').style.display = 'none';
+            document.getElementById('domain-badge').innerText = domain;
+
+            nextQuestion();
+            startPolling();
+        }
+
+        function nextQuestion() {
+            if (qIndex < questions.length) {
+                document.getElementById('question-text').innerText = `Q${qIndex + 1}: ${questions[qIndex]}`;
+                timer = 45;
+                qIndex++;
+                if (interval) clearInterval(interval);
+                interval = setInterval(updateTimer, 1000);
+            } else {
+                stopInterview();
+            }
+        }
+
+        function updateTimer() {
+            timer--;
+            const display = timer < 10 ? `00:0${timer}` : `00:${timer}`;
+            document.getElementById('timer-text').innerText = display;
+            if (timer <= 0) {
+                nextQuestion();
+            }
+        }
+
+        function startPolling() {
+            setInterval(async () => {
+                const res = await fetch('get_status');
+                const data = await res.json();
+                if (data.active) {
+                    document.getElementById('eye-val').innerText = `${data.scores.eye_contact}%`;
+                    document.getElementById('head-val').innerText = `${data.scores.head_stability}%`;
+                    document.getElementById('conf-val').innerText = `${data.scores.confidence}%`;
+                    document.getElementById('status-val').innerText = 'LIVE';
+                }
+            }, 1000);
+        }
+
+        async function stopInterview() {
+            if (interval) clearInterval(interval);
+            const res = await fetch('stop_interview', { method: 'POST' });
+            const data = await res.json();
+            alert(`Interview Complete!\nConfidence: ${data.report.confidence}%`);
+            location.reload();
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Data Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-database"></i> Universal Data Manager</h1>
+                <div class="header-actions">
+                    <button id="createTableBtn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Create Table
+                    </button>
+                    <button id="importDataBtn" class="btn btn-secondary">
+                        <i class="fas fa-upload"></i> Import Data
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>Tables</h3>
+                <button id="refreshTablesBtn" class="btn-icon">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </div>
+            <div class="table-list" id="tableList">
+                <div class="no-tables">
+                    <i class="fas fa-table"></i>
+                    <p>No tables found</p>
+                    <small>Create your first table to get started</small>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-area" id="contentArea">
+                <div class="welcome-screen">
+                    <div class="welcome-content">
+                        <i class="fas fa-rocket"></i>
+                        <h2>Welcome to Universal Data Manager</h2>
+                        <p>A powerful tool to manage any type of data with custom fields</p>
+                        <div class="features">
+                            <div class="feature">
+                                <i class="fas fa-plus-circle"></i>
+                                <h4>Create Tables</h4>
+                                <p>Define custom schemas with any field types</p>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-search"></i>
+                                <h4>Search & Filter</h4>
+                                <p>Find exactly what you're looking for</p>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-chart-bar"></i>
+                                <h4>Analytics</h4>
+                                <p>Gain insights from your data</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Create Table Modal -->
+    <div id="createTableModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Table</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="createTableForm">
+                    <div class="form-group">
+                        <label for="tableName">Table Name *</label>
+                        <input type="text" id="tableName" name="tableName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Fields</label>
+                        <div id="fieldsContainer">
+                            <div class="field-definition">
+                                <input type="text" placeholder="Field Name" class="field-name" required>
+                                <select class="field-type">
+                                    <option value="text">Text</option>
+                                    <option value="number">Number</option>
+                                    <option value="date">Date</option>
+                                    <option value="boolean">Boolean</option>
+                                    <option value="email">Email</option>
+                                    <option value="url">URL</option>
+                                    <option value="textarea">Long Text</option>
+                                </select>
+                                <button type="button" class="btn-remove-field">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="button" id="addFieldBtn" class="btn btn-outline">
+                            <i class="fas fa-plus"></i> Add Field
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelCreateTable">Cancel</button>
+                <button type="submit" form="createTableForm" class="btn btn-primary">Create Table</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Record Modal -->
+    <div id="recordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="recordModalTitle">Add Record</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="recordForm">
+                    <div id="recordFields">
+                        <!-- Dynamic fields will be inserted here -->
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelRecord">Cancel</button>
+                <button type="submit" form="recordForm" class="btn btn-primary" id="saveRecord">Save Record</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analytics Modal -->
+    <div id="analyticsModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3 id="analyticsModalTitle">Table Analytics</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="analyticsContent">
+                    <!-- Analytics content will be loaded here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="closeAnalytics">Close</button>
+            </div>
+        </div>
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

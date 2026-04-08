@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: unified-project-hub
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn main:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.12
+      - key: FLASK_ENV
+        value: production
+      # User will need to add GEMINI_API_KEY, GROQ_API_KEY etc. in Render Dashboard

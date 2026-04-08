@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 AI-Based Developer Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #09090f;
+            --bg2: #111120;
+            --bg3: #1a1a2e;
+            --bg4: #22223a;
+            --border: rgba(130, 110, 255, 0.15);
+            --text: #e8e8f0;
+            --text2: #8888aa;
+            --primary: #7c6fec;
+            --secondary: #9b87f5;
+            --accent: #06d6e0;
+            --success: #10e08b;
+            --warning: #f59e0b;
+            --danger: #f04040;
+            --glow1: rgba(124, 111, 236, 0.4);
+
+            /* Tab accent colors */
+            --tab1-color: #a78bfa;
+            /* Interview Mirror */
+            --tab2-color: #06d6e0;
+            /* Prompt2Flutter */
+            --tab3-color: #10e08b;
+            --tab4-color: #f59e0b;
+            /* Business Dashboard */
+        }
+
+        html,
+        body {
+            height: 100%;
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow: hidden;
+        }
+
+        /* === ANIMATED BACKGROUND === */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 70vw 50vh at 10% 10%, rgba(124, 111, 236, 0.10) 0%, transparent 65%),
+                radial-gradient(ellipse 50vw 40vh at 90% 80%, rgba(6, 214, 224, 0.07) 0%, transparent 60%),
+                radial-gradient(ellipse 40vw 35vh at 50% 50%, rgba(155, 135, 245, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* === LAYOUT === */
+        .layout {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* === TOPBAR === */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1.5rem;
+            background: rgba(17, 17, 32, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            flex-shrink: 0;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: 0 0 18px var(--glow1);
+        }
+
+        .brand-text h1 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .brand-text p {
+            font-size: 0.7rem;
+            color: var(--text2);
+        }
+
+        /* === TAB BAR === */
+        .tab-bar {
+            display: flex;
+            align-items: stretch;
+            background: rgba(17, 17, 32, 0.6);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 1rem;
+            flex-shrink: 0;
+            gap: 0.25rem;
+        }
+
+        .tab-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.75rem 1.25rem;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: var(--text2);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            position: relative;
+        }
+
+        .tab-btn:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .tab-btn.active {
+            color: var(--text);
+            border-bottom-color: var(--primary);
+        }
+
+        /* Custom active colors */
+        .tab-btn[data-tab="interview"].active {
+            color: var(--tab1-color);
+            border-bottom-color: var(--tab1-color);
+        }
+
+        .tab-btn[data-tab="flutter"].active {
+            color: var(--tab2-color);
+            border-bottom-color: var(--tab2-color);
+        }
+
+        /* Work tab removed */
+
+        .tab-btn[data-tab="dashboard"].active {
+            color: var(--tab4-color);
+            border-bottom-color: var(--tab4-color);
+        }
+
+        /* === CONTENT AREA === */
+        .tab-content-area {
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .tab-panel {
+            display: none;
+            position: absolute;
+            inset: 0;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-panel.active {
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* === UNIFIED PROJECT UI === */
+        .project-container {
+            flex: 1;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            width: 100%;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-emoji {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .hero-title {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-desc {
+            color: var(--text2);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            padding: 0.4rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 99px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+
+        .feature-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .f-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .f-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .f-desc {
+            font-size: 0.78rem;
+            color: var(--text2);
+            line-height: 1.6;
+        }
+
+        /* Action Section */
+        .action-section {
+            width: 100%;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .launch-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.8rem 2rem;
+            background: var(--primary);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 15px rgba(124, 111, 236, 0.3);
+        }
+
+        .launch-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(124, 111, 236, 0.5);
+        }
+
+        .secondary-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text2);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.2s;
+        }
+
+        .secondary-btn:hover {
+            border-color: var(--text2);
+            color: var(--text);
+        }
+
+        /* IFRAME MODAL */
+        .app-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+        }
+
+        .overlay-header {
+            padding: 0.75rem 1.5rem;
+            background: var(--bg2);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .overlay-title {
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text2);
+            cursor: pointer;
+        }
+
+        .iframe-wrap {
+            flex: 1;
+            position: relative;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--bg3);
+            border: 1px solid var(--success);
+            color: var(--success);
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            z-index: 2000;
+            transition: transform 0.3s;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="layout">
+        <!-- TOPBAR -->
+        <div class="topbar">
+            <div class="brand">
+                <div class="brand-logo">🚀</div>
+                <div class="brand-text">
+                    <h1>AI-Based Developer Platform</h1>
+                    <p>Universal Project Suite</p>
+                </div>
+            </div>
+            <div style="font-size: 0.72rem; color: var(--text2); display: flex; gap: 1rem;">
+                <span>🟢 All Systems Operational</span>
+                <span id="currentTime"></span>
+            </div>
+        </div>
+
+        <!-- TAB BAR -->
+        <div class="tab-bar">
+            <button class="tab-btn active" data-tab="interview" onclick="switchTab('interview')">🎤
+                InterviewMirror</button>
+            <button class="tab-btn" data-tab="flutter" onclick="switchTab('flutter')">🚀 Prompt2Flutter</button>
+            <!-- Work Tracking removed -->
+            <button class="tab-btn" data-tab="dashboard" onclick="switchTab('dashboard')">📈 Business Dashboard</button>
+        </div>
+
+        <!-- CONTENT AREA -->
+        <div class="tab-content-area">
+
+            <!-- TAB 1: INTERVIEWMIRROR -->
+            <div class="tab-panel active" id="panel-interview">
+                <div class="project-container">
+                    <div class="hero-section" style="border-color: rgba(167, 139, 250, 0.3);">
+                        <span class="hero-emoji">🎤</span>
+                        <h2 class="hero-title" style="color: var(--tab1-color);">InterviewMirror</h2>
+                        <p class="hero-desc">
+                            Advanced AI-driven interview simulation software. Analyze facial expressions,
+                            voice modulation, and maintain professional eye contact with real-time feedback.
+                        </p>
+                        <span class="hero-badge" style="color: var(--tab1-color);">Desktop Application</span>
+                    </div>
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <span class="f-icon">👁️</span>
+                            <h4 class="f-title">Eye Contact Tracking</h4>
+                            <p class="f-desc">Utilizes MediaPipe AI to calculate and score real-time eye contact
+                                metrics.</p>
+                        </div>
+                        <div class="feature-card">
+                            <span class="f-icon">🎙️</span>
+                            <h4 class="f-title">Voice Analysis</h4>
+                            <p class="f-desc">Monitors speech energy and silence ratios via advanced RMS microphone
+                                tracking.</p>
+                        </div>
+                        <div class="feature-card">
+                            <span class="f-icon">🧠</span>
+                            <h4 class="f-title">Head Stability</h4>
+                            <p class="f-desc">Tracks head pose and movement stability to evaluate candidate confidence.
+                            </p>
+                        </div>
+                        <div class="feature-card">
+                            <span class="f-icon">📄</span>
+                            <h4 class="f-title">PDF Export</h4>
+                            <p class="f-desc">Generates professional performance reports in PDF format after every
+                                session.</p>
+                        </div>
+                    </div>
+
+                    <div class="action-section">
+                        <button class="launch-btn" style="background: var(--tab1-color);"
+                            onclick="window.open('/interview/', '_blank')">Go to App</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: PROMPT2FLUTTER -->
+            <div class="tab-panel" id="panel-flutter">
+                <div class="project-container">
+                    <div class="hero-section" style="border-color: rgba(6, 214, 224, 0.3);">
+                        <span class="hero-emoji">🚀</span>
+                        <h2 class="hero-title" style="color: var(--tab2-color);">Prompt2Flutter</h2>
+                        <p class="hero-desc">
+                            Intelligent Flutter codebase generator. Convert natural language prompts into
+                            fully functional mobile application architectures and Android APKs.
+                        </p>
+                        <span class="hero-badge" style="color: var(--tab2-color);">AI Web Application</span>
+                    </div>
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <span class="f-icon">🤖</span>
+                            <h4 class="f-title">AI App Generation</h4>
+                            <p class="f-desc">Build complex Flutter applications instantly using
+                                models.</p>
+                        </div>
+                        <div class="feature-card">
+                            <span class="f-icon">🗺️</span>
+                            <h4 class="f-title">Feature Selector</h4>
+                            <p class="f-desc">Visually select layouts, navigation patterns, and features for your custom
+                                app.</p>
+                        </div>
+                        <div class="feature-card">
+                            <span class="f-icon">🛠️</span>
+                            <h4 class="f-title">Cloud Builds</h4>
+                            <p class="f-desc">Automated back-end compilation to generate installable Android APK files.
+                            </p>
+                        </div>
+                        <div class="feature-card">
+                            <span class="f-icon">📱</span>
+                            <h4 class="f-title">Live Preview</h4>
+                            <p class="f-desc">Interactive web-based preview to test your generated application UI in
+                                real-time.</p>
+                        </div>
+                    </div>
+
+                    <div class="action-section">
+                        <button class="launch-btn" style="background: var(--tab2-color);"
+                            onclick="window.open('/flutter/', '_blank')">Go to App</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Work Tracking tab and panel removed -->
+
+            <!-- TAB 4: BUSINESS DASHBOARD -->
+            <div class="tab-panel" id="panel-dashboard">
+                <div class="project-container">
+                    <div class="hero-section" style="border-color: rgba(245, 158, 11, 0.3);">
+                        <span class="hero-emoji">📊</span>
+                        <h2 class="hero-title" style="color: var(--tab4-color);">Business Dashboard</h2>
+                        <p class="hero-desc">
+                            Intelligent data management system with AI insights, custom tables,
+                            and automatic analytics for your enterprise data. Build tables and visualize metrics in
+                            seconds.
+                        </p>
+                        <span class="hero-badge" style="color: var(--tab4-color);">Management v2.0</span>
+                    </div>
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <span class="f-icon">🧠</span>
+                            <h4 class="f-title">AI Data Analysis</h4>
+                            <p class="f-desc">Automatically detects patterns and generates insights from your datasets.
+                            </p>
+                        </div>
+                        <div class="feature-card">
+                            <span class="f-icon">📂</span>
+                            <h4 class="f-title">Custom Tables</h4>
+                            <p class="f-desc">Create and manage dynamic data structures for any business use case.</p>
+                        </div>
+                        <div class="feature-card">
+                            <span class="f-icon">📉</span>
+                            <h4 class="f-title">Interactive Charts</h4>
+                            <p class="f-desc">Visualize your data with beautiful, real-time charts and graphs.</p>
+                        </div>
+                        <div class="feature-card">
+                            <span class="f-icon">⚔️</span>
+                            <h4 class="f-title">Safe Exports</h4>
+                            <p class="f-desc">Securely export your data to CSV and professional formats.</p>
+                        </div>
+                    </div>
+
+                    <div class="action-section">
+                        <button class="launch-btn" style="background: var(--tab4-color); color: #000;"
+                            onclick="window.open('/business/', '_blank')">Go to Dashboard</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast">Action completed successfully</div>
+
+    <script>
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+
+            document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+            document.getElementById(`panel-${tab}`).classList.add('active');
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('📋 Command copied to clipboard!');
+            });
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.innerText = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        // Timer update
+        setInterval(() => {
+            const now = new Date();
+            document.getElementById('currentTime').innerText = now.toLocaleTimeString();
+        }, 1000);
+    </script>
+
+</body>
+
+</html>

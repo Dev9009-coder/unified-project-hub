@@ -1,0 +1,64 @@
+{
+  "app": {
+    "name": "Universal Data Management System",
+    "version": "1.0.0",
+    "debug": true,
+    "host": "localhost",
+    "port": 5000
+  },
+  "database": {
+    "file": "data_storage.json",
+    "backup_interval": 3600,
+    "max_backups": 5
+  },
+  "features": {
+    "allow_file_upload": true,
+    "max_file_size": "10MB",
+    "supported_formats": ["csv", "json"],
+    "analytics_enabled": true,
+    "export_enabled": true
+  },
+  "ui": {
+    "theme": "default",
+    "items_per_page": 50,
+    "show_record_counts": true,
+    "enable_search": true
+  },
+  "field_types": {
+    "text": {
+      "label": "Text",
+      "validation": "string",
+      "max_length": 255
+    },
+    "number": {
+      "label": "Number",
+      "validation": "numeric",
+      "allow_decimal": true
+    },
+    "date": {
+      "label": "Date",
+      "validation": "date",
+      "format": "YYYY-MM-DD"
+    },
+    "boolean": {
+      "label": "Boolean",
+      "validation": "boolean",
+      "options": ["true", "false"]
+    },
+    "email": {
+      "label": "Email",
+      "validation": "email",
+      "max_length": 255
+    },
+    "url": {
+      "label": "URL",
+      "validation": "url",
+      "max_length": 255
+    },
+    "textarea": {
+      "label": "Long Text",
+      "validation": "string",
+      "max_length": 5000
+    }
+  }
+}

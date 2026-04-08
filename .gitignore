@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Environment variables
+.env
+.env.*
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Project specific
+generated_apps/
+page-ui-main/generated_apps/
+page-ui-main/flutter_template/
+page-ui-main/qubrid_flutter_app/
+ios/
+android/
+build/
+*.apk
+*.zip
+*.tar.gz
+reports/
+history.json
+*.db
+*.db-journal
+*.sqlite3
+node_modules/
+.expo/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
